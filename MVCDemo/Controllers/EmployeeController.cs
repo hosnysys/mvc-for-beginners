@@ -29,11 +29,11 @@ namespace MVCDemo.Controllers
 
         [HttpPost]
         [ActionName("Create")]
-        public ActionResult Create_Post()
+        public ActionResult Create_Post(Employee employee)
         {
 
-            Employee employee = new Employee();
-            TryUpdateModel(employee);
+            //Employee employee = new Employee();
+            //TryUpdateModel(employee);
 
             if (ModelState.IsValid)
             {
