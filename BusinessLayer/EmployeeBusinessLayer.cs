@@ -30,7 +30,11 @@ namespace BusinessLayer
                     employee.Name = rdr["Name"].ToString();
                     employee.Gender = rdr["Gender"].ToString();
                     employee.City = rdr["City"].ToString();
-                    employee.DateOfBirth = Convert.ToDateTime(rdr["DateOfBirth"]);
+                    if(!(rdr["DateOfBirth"] is DBNull))
+                    {
+                        employee.DateOfBirth = Convert.ToDateTime(rdr["DateOfBirth"]);
+                    }
+
 
                     employees.Add(employee);
                 }

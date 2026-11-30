@@ -32,12 +32,12 @@ namespace MVCDemo.Controllers
         public ActionResult Create_Post()
         {
 
-            EmployeeBusinessLayer employeeBusinessLayer = new EmployeeBusinessLayer();
+            Employee employee = new Employee();
+            TryUpdateModel(employee);
 
-            if(ModelState.IsValid)
+            if (ModelState.IsValid)
             {
-                Employee employee = new Employee();
-                UpdateModel(employee);
+                EmployeeBusinessLayer employeeBusinessLayer = new EmployeeBusinessLayer();
 
                 employeeBusinessLayer.AddEmployee(employee);
 
