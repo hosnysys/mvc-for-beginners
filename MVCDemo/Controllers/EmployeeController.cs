@@ -27,8 +27,7 @@ namespace MVCDemo.Controllers
         }
 
         [HttpGet]
-        [ActionName("Edit")]
-        public ActionResult Edit_Get(int id)
+        public ActionResult Edit(int id)
         {
             EmployeeBusinessLayer employeeBusinessLayer = new EmployeeBusinessLayer();
             Employee employee = employeeBusinessLayer.Employee().Single(emp => emp.ID == id);
