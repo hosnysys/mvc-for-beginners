@@ -16,7 +16,6 @@ namespace MVCDemo.Controllers
 
             List<Employee> employees = employeeBusinessLayer.Employee().ToList();
 
-
             return View(employees);
         }
 
@@ -27,11 +26,20 @@ namespace MVCDemo.Controllers
             return View();
         }
 
+        [HttpGet]
+        [ActionName("Edit")]
+        public ActionResult Edit_Get(int id)
+        {
+            EmployeeBusinessLayer employeeBusinessLayer = new EmployeeBusinessLayer();
+            Employee employee = employeeBusinessLayer.Employee().Single(emp => emp.ID == id);
+
+            return View(employee);
+        }
+
         [HttpPost]
         [ActionName("Create")]
         public ActionResult Create_Post(Employee employee)
         {
-
             //Employee employee = new Employee();
             //TryUpdateModel(employee);
 
@@ -45,7 +53,6 @@ namespace MVCDemo.Controllers
             }
 
             return View();
-
         }
     }
 }
