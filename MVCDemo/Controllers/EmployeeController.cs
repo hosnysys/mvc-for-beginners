@@ -36,6 +36,20 @@ namespace MVCDemo.Controllers
         }
 
         [HttpPost]
+        public ActionResult Edit(Employee employee)
+        {
+            if (ModelState.IsValid)
+            {
+                EmployeeBusinessLayer employeeBusinessLayer = new EmployeeBusinessLayer();
+                employeeBusinessLayer.SaveEmployee(employee);
+
+                return RedirectToAction("index");
+            }
+
+            return View(employee);
+        }
+
+        [HttpPost]
         [ActionName("Create")]
         public ActionResult Create_Post(Employee employee)
         {
