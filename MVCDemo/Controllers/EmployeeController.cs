@@ -36,13 +36,17 @@ namespace MVCDemo.Controllers
         }
 
         [HttpPost]
-        public ActionResult Edit(Employee employee)
+        [ActionName("Edit")]
+        public ActionResult Edit_Post(int id)
         {
+            EmployeeBusinessLayer employeeBusinessLayer = new EmployeeBusinessLayer();
+            Employee employee = employeeBusinessLayer.Employee().Single(emp => emp.ID == id);
+                
+             UpdateModel(employee, new string[] {"ID", "Gender", "City", "BirthOfDate" });
+
             if (ModelState.IsValid)
             {
-                EmployeeBusinessLayer employeeBusinessLayer = new EmployeeBusinessLayer();
                 employeeBusinessLayer.SaveEmployee(employee);
-
                 return RedirectToAction("index");
             }
 
