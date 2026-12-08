@@ -42,7 +42,7 @@ namespace MVCDemo.Controllers
             EmployeeBusinessLayer employeeBusinessLayer = new EmployeeBusinessLayer();
             Employee employee = employeeBusinessLayer.Employee().Single(emp => emp.ID == id);
                 
-             UpdateModel(employee, new string[] {"ID", "Gender", "City", "BirthOfDate" });
+             UpdateModel(employee, null, null, new string[] {"name"});
 
             if (ModelState.IsValid)
             {
