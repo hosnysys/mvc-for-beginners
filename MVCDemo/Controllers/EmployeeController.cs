@@ -37,12 +37,10 @@ namespace MVCDemo.Controllers
 
         [HttpPost]
         [ActionName("Edit")]
-        public ActionResult Edit_Post(int id)
+        public ActionResult Edit_Post([Bind(Include = "ID, Gender, City, DateOfBirth")] Employee employee)
         {
             EmployeeBusinessLayer employeeBusinessLayer = new EmployeeBusinessLayer();
-            Employee employee = employeeBusinessLayer.Employee().Single(emp => emp.ID == id);
-                
-             UpdateModel(employee, null, null, new string[] {"name"});
+            employee.Name = employeeBusinessLayer.Employee().Single(emp => emp.ID == employee.ID).Name;
 
             if (ModelState.IsValid)
             {
