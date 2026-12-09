@@ -37,7 +37,7 @@ namespace MVCDemo.Controllers
 
         [HttpPost]
         [ActionName("Edit")]
-        public ActionResult Edit_Post([Bind(Include = "ID, Gender, City, DateOfBirth")] Employee employee)
+        public ActionResult Edit_Post([Bind(Exclude = "Name")] Employee employee)
         {
             EmployeeBusinessLayer employeeBusinessLayer = new EmployeeBusinessLayer();
             employee.Name = employeeBusinessLayer.Employee().Single(emp => emp.ID == employee.ID).Name;
