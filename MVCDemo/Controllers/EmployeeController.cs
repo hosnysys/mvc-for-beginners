@@ -70,5 +70,16 @@ namespace MVCDemo.Controllers
 
             return View();
         }
+
+        [HttpGet]
+        public ActionResult Delete(int id)
+        {
+            EmployeeBusinessLayer employeeBusinessLayer = new EmployeeBusinessLayer();
+            Employee employee = employeeBusinessLayer.Employee().Single(emp => emp.ID == id);
+            employeeBusinessLayer.DeleteEmployee(employee.ID);
+
+            return RedirectToAction("Index");
+        }
+
     }
 }
