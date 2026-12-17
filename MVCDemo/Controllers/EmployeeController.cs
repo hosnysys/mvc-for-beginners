@@ -71,7 +71,7 @@ namespace MVCDemo.Controllers
             return View();
         }
 
-        [HttpGet]
+        [HttpPost]
         public ActionResult Delete(int id)
         {
             EmployeeBusinessLayer employeeBusinessLayer = new EmployeeBusinessLayer();
